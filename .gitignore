@@ -7,6 +7,7 @@ Thumbs.db
 [Dd]esktop.ini
 
 # Editor files
+.vs/
 .vscode/
 .idea/
 *.swp
@@ -20,3 +21,6 @@ __pycache__/
 
 # Data files
 data/
+
+# Generated resume docx (transient build output)
+resume/Resume.docx

@@ -1,10 +1,14 @@
-"""Build Resume.docx — clean single-column, ATS-friendly layout."""
+"""Build Resume.docx — the public resume served as Resume.pdf on fsmirne.github.io.
+
+Positioning: senior engineering director who is still a hands-on architect — org leadership
+(managing managers, budget, roadmap) paired with personally-written reference implementations,
+canonical data models, and LLM-assisted engineering. Self-contained: owns all styling helpers.
+"""
 
 from docx import Document
 from docx.shared import Pt, Inches, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml.ns import qn, nsdecls
+from docx.oxml.ns import nsdecls
 from docx.oxml import parse_xml
 
 FONT_BODY = "Calibri"
@@ -81,6 +85,17 @@ def add_bullet(doc, text):
     return p
 
 
+def add_skill_group(doc, label, items):
+    """A single 'Label: item, item, item' line — readable and ATS-friendly."""
+    p = doc.add_paragraph()
+    set_paragraph_spacing(p, before=1, after=1)
+    run = p.add_run(f"{label}: ")
+    set_run_font(run, 10, bold=True)
+    run = p.add_run(", ".join(items))
+    set_run_font(run, 10)
+    return p
+
+
 def build():
     doc = Document()
 
@@ -106,10 +121,16 @@ def build():
     run = p_name.add_run("Flavio Smirne")
     set_run_font(run, 20, bold=True)
 
+    p_title = doc.add_paragraph()
+    p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    set_paragraph_spacing(p_title, after=2)
+    run = p_title.add_run("Senior Director of Engineering  ·  Data & Platform Architect")
+    set_run_font(run, 11, bold=True, small_caps=True, color=COLOR_DARK_GRAY)
+
     p_contact = doc.add_paragraph()
     p_contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_paragraph_spacing(p_contact, after=4)
-    run = p_contact.add_run("Orlando Metropolitan Area, FL  |  (XXX) XXX-XXXX  |  flavio@smirne.com  |  linkedin.com/in/smirne")
+    run = p_contact.add_run("Orlando Metropolitan Area, FL  |  flavio@smirne.com  |  linkedin.com/in/smirne")
     set_run_font(run, 10, color=COLOR_DARK_GRAY)
 
     # ═══════════════════════════════════════════
@@ -120,144 +141,102 @@ def build():
     p = doc.add_paragraph()
     set_paragraph_spacing(p, after=2)
     summary = (
-        "Data and engineering leader with 20+ years of experience building and scaling data organizations, defining enterprise data models, and driving data-informed decision-making across financial services, retail, and e-commerce. "
-        "Currently leading a 40-person organization at Appriss Retail spanning data engineering, software engineering, QA, and product delivery \u2014 responsible for the enterprise data model and data standards underpinning 40% of all U.S. omnichannel transactions across 60+ of the top 100 U.S. retailers. "
-        "Architected the Appriss Retail Data Model v3, the foundational data structure powering all products across POS and e-commerce channels, and the basis for AI/ML model generation in return authorization decisioning."
+        "Senior engineering leader and hands-on architect with 20+ years building data platforms, real-time decisioning systems, and large-scale analytics architectures across retail, financial services, e-commerce, and insurance. "
+        "Currently leads a 40-person engineering organization at Appriss Retail — owning hiring, talent development, budget, and the multi-year platform roadmap — while remaining its most senior technical contributor: author of the canonical enterprise data model underpinning ~40% of U.S. omnichannel transactions, writer of its reference implementation, and builder of LLM-powered tooling that cut client onboarding time by 40%. "
+        "Pairs executive-level ownership of strategy and budget with the ability to personally design, prototype, and prove the systems the organization builds."
     )
     run = p.add_run(summary)
     set_run_font(run, 10)
 
     # ═══════════════════════════════════════════
-    # 3. WORK EXPERIENCE
+    # 3. CORE EXPERTISE
+    # ═══════════════════════════════════════════
+    add_section_heading(doc, "Core Expertise")
+
+    for label, items in [
+        ("Leadership & Strategy", [
+            "Engineering Org Leadership (Managing Managers)", "Hiring & Talent Development",
+            "Budget & Roadmap Ownership", "Executive (C-Level) Partnership", "Vendor & Technology Evaluation",
+        ]),
+        ("Architecture", [
+            "Enterprise Data Architecture", "Solution & Integration Architecture", "Event-Driven & API Architecture",
+            "Data Modeling & Information Architecture", "Platform Modernization & Re-Platforming",
+        ]),
+        ("Data & Platforms", [
+            "Snowflake", "dbt", "GCP BigQuery", "Azure Data Platforms", "PostgreSQL", "SQL Server",
+            "ETL/ELT Pipeline Design", "Data Governance & Quality Frameworks", "Self-Service Analytics",
+        ]),
+        ("AI/ML & Decisioning", [
+            "AI/ML Enablement (LLMs, traditional ML)", "LLM-Assisted Engineering", "Real-Time Decisioning & Scoring",
+            "Fraud & Risk Platforms", "AML/KYC",
+        ]),
+        ("Languages & Tools", [
+            "Python", "C#/.NET", "SQL", "JavaScript", "REST APIs", "Tableau / Power BI / Splunk",
+        ]),
+    ]:
+        add_skill_group(doc, label, items)
+
+    # ═══════════════════════════════════════════
+    # 4. WORK EXPERIENCE
     # ═══════════════════════════════════════════
     add_section_heading(doc, "Work Experience")
 
     # ── Appriss Retail ──
     add_job_header(doc, "Senior Director of Implementation", "Appriss Retail", "12/2024 – Present", "Irvine, CA (Remote)")
     for b in [
-        "Lead a 40-person organization across 8 direct reports (4 SWE Managers, 1 QA Manager, 1 Director of Data Engineering, 1 Product Owner, 1 Scrum Master), owning data engineering, software engineering, QA, and product delivery.",
-        "Architected the Appriss Retail Data Model v3 \u2014 the baseline data structure for all products across POS and e-commerce channels, processing 40% of all U.S. omnichannel transactions and used by data science as the foundation for AI/ML model generation in return authorization decisioning.",
-        "Own data standards for 60+ of the top 100 U.S. retailers, ensuring data reliability, governance, and consistency at enterprise scale.",
-        "Led company-wide data standardization initiative, establishing consistent definitions across all business units and enabling self-service analytics and reporting for cross-functional stakeholders.",
-        "Leading the migration of the enterprise ETL pipeline from Azure/Python to Snowflake/dbt across all clients, modernizing the data platform for scalability, governance, and self-service analytics.",
-        "Deployed AI-driven tooling for automated data discovery and QA validation, significantly reducing manual effort in ETL pipelines and data processing workflows.",
-        "Reduced client go-live time by 40% through process redesign, workflow automation, and organizational streamlining.",
+        "Lead a 40-person engineering organization through 8 direct reports — 4 software engineering managers, a QA manager, a Director of Data Engineering, a product owner, and a scrum master — owning hiring, talent development, the department budget, and the multi-year platform roadmap.",
+        "Own the enterprise technical architecture and data strategy across the full product portfolio: POS and e-commerce data spanning over $1 trillion in annual transactions and ~250M unique customer identifiers, representing ~40% of U.S. omnichannel transactions across 60+ of the top 100 U.S. retailers.",
+        "Architected the Appriss Retail Data Model v3, the canonical enterprise data model serving as the single foundation for analytics, fraud detection, and AI/ML return-authorization decisioning across every product — and established the data standards and governance frameworks that keep it consistent across all client integrations.",
+        "Personally wrote the first POS and e-commerce parsers on ARDM v3 as a working proof-of-concept, validated against a live client — establishing the reference implementation that anchors the new ingestion model and sets the technical bar for the organization.",
+        "Leading the re-architecture of the enterprise ingestion platform from Azure/Python pipelines feeding a Greenplum MPP cluster to a Snowflake/dbt ELT ecosystem — separating storage from compute to eliminate contention between ingestion and analytics workloads and scale elastically across all clients.",
+        "Built an LLM-backed data discovery tool that auto-generates schema analysis of raw client data and produces a working conversion prototype mapping it to ARDM v3 — cutting client implementation timelines by 40%.",
     ]:
         add_bullet(doc, b)
 
     # ── GameStop ──
     add_job_header(doc, "Director, E-Commerce Fraud", "GameStop", "03/2022 – 12/2024", "Grapevine, TX (Remote)")
     for b in [
-        "Inherited an under-resourced fraud function and built it into a global fraud and analytics operation \u2014 hiring the team, selecting vendors, and standing up the technology stack from the ground up.",
-        "Reduced fraud rates by 68% through ML-driven detection models, data-driven policy optimization, and real-time decisioning systems.",
-        "Built a comprehensive fraud analytics and reporting infrastructure on GCP BigQuery, Amazon S3, and REST-based integrations \u2014 enabling data-driven decision-making across fraud, finance, and executive leadership.",
-        "Designed and built fraud and chargeback visualization dashboards, then drove company-wide adoption as the standard tool for tracking organizational and individual employee performance metrics.",
-        "Partnered directly with the CFO, CISO, and CTO to embed data-informed risk management into organizational priorities and strategic planning.",
-        "Built and automated the global chargeback mitigation and response programs, transforming a reactive process into a proactive, analytics-driven pipeline.",
-        "Developed ML-based detection models and advanced analytics strategies targeting ATO, card testing, AML, and transaction fraud, materially reducing exposure across all e-commerce channels.",
+        "Owned the e-commerce fraud function end to end — strategy, technology, operations, and the department budget — leading the organization through two fraud managers and reporting performance directly to the CFO, CISO, and CTO.",
+        "Re-architected the global fraud platform around an ML-first real-time decisioning model, relegating the legacy rules engine to a thin policy layer and reducing the fraud rate by 68% through ML-driven detection, real-time scoring, and data-driven policy optimization.",
+        "Architected the fraud analytics and reporting platform on GCP BigQuery, Amazon S3, and REST integrations, enabling data-driven decisioning across fraud, finance, and executive leadership.",
+        "Personally wrote much of the team's .NET tooling — including a bulk fraud-resolution client integrated with Accertify and the GameStop Dispute Management System, which produced every fraud and chargeback report delivered to the C-suite.",
+        "Built and automated the global chargeback mitigation and dispute-response programs, transforming a reactive process into a proactive, analytics-driven pipeline covering account takeover, card testing, AML, and transaction fraud.",
     ]:
         add_bullet(doc, b)
 
     # ── Accertify ──
-    add_job_header(doc, "Manager, Solution Productization", "Accertify (American Express)", "01/2014 – 03/2022", "Itasca, IL")
+    add_job_header(doc, "Solution Productization Architect", "Accertify (American Express)", "01/2014 – 03/2022", "Itasca, IL")
     for b in [
-        "Defined industry-specific data models for retail, airline/travel, and ticketing verticals \u2014 foundational schemas deployed to every Accertify client globally and used as the basis for fraud detection, analytics, and reporting.",
-        "Built a comprehensive analytics and reporting system that became a key differentiator in client retention and sales \u2014 enabling self-service insights for both internal teams and clients.",
-        "Rewrote core detection algorithms, materially improving accuracy and reducing false positives through rigorous data analysis and experimentation.",
-        "Designed reusable data-driven fraud detection and analytics components, establishing scalable patterns for data access, reporting, and decision support.",
-        "Recognized with the President's Award for top 1% performers globally at American Express.",
-        "Coordinated cross-functional teams across engineering, product, data science, and client services to deliver analytics and data platform tooling with zero downtime.",
+        "Designed the airline data model from the ground up — the foundational schema behind fraud systems serving 8 of the 10 largest global airlines (United, Delta, Southwest, Air France-KLM) — and defined the retail and ticketing vertical models deployed to every Accertify client globally as the basis for fraud detection, analytics, and reporting.",
+        "Architected platforms that sustained peak loads of 50M+ transactions and over $6B in processed volume on a single Black Friday, delivering highly available enterprise fraud systems with zero downtime across engineering, data science, product, and client services.",
+        "Re-engineered core fraud detection algorithms, materially improving accuracy and reducing false positives.",
+        "Architected self-service analytics platforms that became a key differentiator in client retention and new-business acquisition.",
+        "Recipient of the American Express President's Award for top 1% global performance.",
     ]:
         add_bullet(doc, b)
 
     # ── State Farm ──
-    add_job_header(doc, "Lead Developer, Mobile / Web", "State Farm Insurance", "04/2008 – 01/2014", "Bloomington, IL")
+    add_job_header(doc, "Lead Developer, Data & Mobile Platforms", "State Farm Insurance", "04/2008 – 01/2014", "Bloomington, IL")
     for b in [
-        "Architected the backend service aggregation portal that unified data feeds across all mobile platforms into a single API layer \u2014 a large-scale data integration and access project.",
-        "Led the development of State Farm Pocket Agent for Windows Phone 7 and 8, one of the first mobile insurance apps in the industry.",
+        "Designed the data aggregation system that served as the central orchestrator for all data requests across mobile and web applications — a unified API layer consolidating data services from disparate enterprise backends.",
+        "Led development of State Farm Pocket Agent for Windows Phone, one of the industry's earliest mobile insurance applications.",
     ]:
         add_bullet(doc, b)
 
     # ── Realinked ──
     add_job_header(doc, "CTO", "Realinked.com", "02/2010 – 08/2011", "Chicago, IL")
     for b in [
-        "Founded and built an online real estate brokerage from zero \u2014 designed the full data architecture, technology stack, and analytics infrastructure.",
-        "Drove the platform to profitability and executed a successful exit within two years.",
+        "Designed the company's end-to-end technology architecture from zero — data platform, analytics infrastructure, and integration framework — scaling it through profitability to a successful exit.",
     ]:
         add_bullet(doc, b)
 
     # ── Wolfram ──
     add_job_header(doc, "Software Engineering Manager", "Wolfram Research", "03/2004 – 04/2008", "Champaign, IL")
     for b in [
-        "Promoted from tech support to software engineering manager within two years, recognized for technical depth and leadership potential.",
-        "Designed and shipped the Image Processing, Import/Export, and 3D Graphics frameworks \u2014 core components still in Mathematica today.",
-        "Managed the Data Import and Export team, owning all data ingestion capabilities of Mathematica across dozens of file formats and data sources.",
+        "Managed the Import/Export team, owning every data format supported in Mathematica — dozens of file formats across data ingestion and export.",
+        "Personally wrote many of the file importers and authored the Rasterize function that converts Mathematica expressions into raster images — still core to the product today.",
     ]:
         add_bullet(doc, b)
-
-    # ═══════════════════════════════════════════
-    # 4. SKILLS
-    # ═══════════════════════════════════════════
-    add_section_heading(doc, "Skills")
-
-    leadership_skills = [
-        "Data Org Building & Talent Development",
-        "Enterprise Data Governance & Standards",
-        "Cross-Functional Program Leadership",
-        "Executive Stakeholder Partnership",
-        "Data-Driven Decision-Making Culture",
-        "Agile Transformation / Scrum at Scale",
-        "Vendor & Partner Strategy",
-        "Change Management & Process Redesign",
-    ]
-    technical_skills = [
-        "Enterprise Data Modeling & Architecture",
-        "AI/ML Model Enablement (LLMs, Traditional ML)",
-        "Self-Service Analytics & Reporting Platforms",
-        "Data Standardization & Quality at Scale",
-        "Python, C#/.NET, SQL, JavaScript",
-        "PostgreSQL, MS SQL, GCP BigQuery",
-        "ETL Pipeline Design & Automation",
-        "Tableau / Power BI / Splunk",
-    ]
-
-    max_rows = max(len(leadership_skills), len(technical_skills))
-    table = doc.add_table(rows=max_rows + 1, cols=2)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = True
-
-    for ci, header in enumerate(["Leadership & Operations", "Technical & Data"]):
-        cell = table.rows[0].cells[ci]
-        cell.text = ""
-        p = cell.paragraphs[0]
-        run = p.add_run(header)
-        set_run_font(run, 10, bold=True)
-        shading = parse_xml(f'<w:shd {nsdecls("w")} w:fill="F0F0F0" w:val="clear"/>')
-        cell._tc.get_or_add_tcPr().append(shading)
-
-    for ri in range(max_rows):
-        left = leadership_skills[ri] if ri < len(leadership_skills) else ""
-        right = technical_skills[ri] if ri < len(technical_skills) else ""
-        for ci, text in enumerate([left, right]):
-            cell = table.rows[ri + 1].cells[ci]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            run = p.add_run(text)
-            set_run_font(run, 10)
-
-    tbl = table._tbl
-    tblPr = tbl.tblPr if tbl.tblPr is not None else parse_xml(f'<w:tblPr {nsdecls("w")}/>')
-    borders = parse_xml(
-        f'<w:tblBorders {nsdecls("w")}>'
-        '  <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
-        '  <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
-        '  <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
-        '  <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
-        '  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="DDDDDD"/>'
-        '  <w:insideV w:val="single" w:sz="4" w:space="0" w:color="DDDDDD"/>'
-        '</w:tblBorders>'
-    )
-    tblPr.append(borders)
 
     # ═══════════════════════════════════════════
     # 5. EDUCATION
