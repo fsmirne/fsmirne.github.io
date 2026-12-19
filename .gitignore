@@ -24,3 +24,11 @@ data/
 
 # Generated resume docx (transient build output)
 resume/Resume.docx
+
+# Private/tailored job application materials (never publish)
+resume/Resume_*.docx
+resume/Resume_*.pdf
+resume/CoverLetter_*
+resume/build_resume_*.py
+resume/build_cover_letter_*.py
+/*.pdf
