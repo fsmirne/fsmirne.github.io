@@ -579,7 +579,10 @@ main {
 }
 
 .hc-slide a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d111b;
   cursor: zoom-in;
 }
 
