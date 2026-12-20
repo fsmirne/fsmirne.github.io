@@ -526,6 +526,86 @@ main {
   color: var(--text-secondary);
 }
 
+/* Hypercube Interactive Output Showcase */
+.hc-showcase {
+  margin-bottom: 24px;
+}
+
+.hc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hc-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 15, 23, 0.55);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hc-tab:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.hc-tab.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.hc-stage {
+  border-radius: var(--radius-md);
+  background: #0d111b;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.hc-slide {
+  display: none;
+  margin: 0;
+}
+
+.hc-slide.active {
+  display: block;
+}
+
+.hc-slide a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.hc-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+  background: #0d111b;
+}
+
+.hc-slide figcaption {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(11, 15, 23, 0.75);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.hc-slide figcaption code {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
 .venture-footer {
   display: flex;
   flex-wrap: wrap;

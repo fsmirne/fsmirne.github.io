@@ -197,6 +197,48 @@
             </div>
           </div>
 
+          <div class="hc-showcase" data-hc-showcase>
+            <div class="hc-tabs" role="tablist" aria-label="Hypercube terminal output examples">
+              <button class="hc-tab active" type="button" role="tab" aria-selected="true" data-hc-tab="gex">2D GEX / VEX Heatmap</button>
+              <button class="hc-tab" type="button" role="tab" aria-selected="false" data-hc-tab="cascade">Cascade &amp; Trap Screener</button>
+              <button class="hc-tab" type="button" role="tab" aria-selected="false" data-hc-tab="trade">2D Time-Decay Grid</button>
+              <button class="hc-tab" type="button" role="tab" aria-selected="false" data-hc-tab="risk">Risk Diagnostic</button>
+              <button class="hc-tab" type="button" role="tab" aria-selected="false" data-hc-tab="squeeze">Gamma Squeeze</button>
+            </div>
+            <div class="hc-stage">
+              <figure class="hc-slide active" data-hc-panel="gex">
+                <a href="img/hypercube/hypercube-gex.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution screenshot">
+                  <img src="img/hypercube/hypercube-gex.png" alt="Hypercube 2D GEX (gamma) and VEX (vanna) dealer exposure heatmap for SPY across 8 expirations" loading="lazy">
+                </a>
+                <figcaption>2D dealer gamma (GEX) and vanna (VEX) exposure heatmap across 8 SPY expirations and strikes around spot.</figcaption>
+              </figure>
+              <figure class="hc-slide" data-hc-panel="cascade">
+                <a href="img/hypercube/hypercube-cascade.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution screenshot">
+                  <img src="img/hypercube/hypercube-cascade.png" alt="Hypercube Cascade and Trap Screener confirming a SPY Bear Trap regime at 66/100" loading="lazy">
+                </a>
+                <figcaption>Real-time 0DTE Cascade &amp; Trap Screener scoring Bear Trap regime confirmation with VIX, gamma flip, and VWAP telemetry.</figcaption>
+              </figure>
+              <figure class="hc-slide" data-hc-panel="trade">
+                <a href="img/hypercube/hypercube-trade.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution screenshot">
+                  <img src="img/hypercube/hypercube-trade.png" alt="Hypercube 2D time-decay and scenario pricing grid for a SPY Diagonal Call (SPY.DC2)" loading="lazy">
+                </a>
+                <figcaption>Calibrated IV 2D time-decay grid for a SPY Diagonal Call (<code>SPY.DC2</code>) with per-leg Black-Scholes contract values and break-even markers.</figcaption>
+              </figure>
+              <figure class="hc-slide" data-hc-panel="risk">
+                <a href="img/hypercube/hypercube-risk.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution screenshot">
+                  <img src="img/hypercube/hypercube-risk.png" alt="Hypercube Risk Diagnostic report for SPY.DC2 diagonal trade proposal" loading="lazy">
+                </a>
+                <figcaption>Automated Risk Diagnostic evaluating Greeks, probability of profit, expected value, liquidity friction, GEX gravity, and catalyst rules.</figcaption>
+              </figure>
+              <figure class="hc-slide" data-hc-panel="squeeze">
+                <a href="img/hypercube/hypercube-squeeze.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution screenshot">
+                  <img src="img/hypercube/hypercube-squeeze.png" alt="Hypercube Gamma Squeeze Screener showing factor breakdown and key SPY wall levels" loading="lazy">
+                </a>
+                <figcaption>Gamma Squeeze Screener scoring gamma regime, wall proximity, flow alignment, and delta OI changes against key trigger levels.</figcaption>
+              </figure>
+            </div>
+          </div>
+
           <div class="venture-footer">
             <div class="venture-tags">
               <span class="venture-tag">C# / .NET 10</span>

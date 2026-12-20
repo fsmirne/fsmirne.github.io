@@ -16,6 +16,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Hypercube output showcase tabs
+  var hcShowcase = document.querySelector("[data-hc-showcase]");
+  if (hcShowcase) {
+    var hcTabs = hcShowcase.querySelectorAll("[data-hc-tab]");
+    var hcPanels = hcShowcase.querySelectorAll("[data-hc-panel]");
+    hcTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-hc-tab");
+        hcTabs.forEach(function (t) {
+          var isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+        hcPanels.forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-hc-panel") === target);
+        });
+      });
+    });
+  }
+
   // Background photography crossfade carousel
   var layers = document.querySelectorAll(".bg-layer");
   if (layers.length >= 2) {
